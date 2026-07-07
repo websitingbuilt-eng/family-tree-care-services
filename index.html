@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Family Tree Care Services provides 24 hour tree removal, tree trimming, stump grinding, brush removal, storm cleanup, and emergency tree service across Northern California.">
+  <meta name="theme-color" content="#173b28">
+  <title>Family Tree Care Services | 24 Hour Tree Service in Northern California</title>
+  <style>
+    :root {
+      --forest: #1f5b3a;
+      --forest-2: #2d7048;
+      --dark: #0d2418;
+      --deep: #07150f;
+      --moss: #829461;
+      --earth: #b9824a;
+      --tan: #efe6d6;
+      --mist: #f4f6f2;
+      --gray: #e6ebe5;
+      --line: rgba(13, 36, 24, .14);
+      --ink: #142018;
+      --muted: #5f6d63;
+      --white: #ffffff;
+      --shadow: 0 24px 60px rgba(7, 21, 15, .15);
+      --shadow-dark: 0 26px 70px rgba(0, 0, 0, .28);
+      --radius: 8px;
+      --radius-lg: 18px;
+      --max: 1180px;
+      --nav: 76px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--mist);
+      font-family: var(--font);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    body.menu-open { overflow: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    section { padding: 88px 22px; }
+    .container { width: min(100%, var(--max)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--earth);
+      font-size: .76rem;
+      font-weight: 850;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow:before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: currentColor;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.02; letter-spacing: -.035em; }
+    h1 {
+      max-width: 860px;
+      font-size: clamp(3rem, 7vw, 6.7rem);
+      color: var(--white);
+    }
+    h2 {
+      max-width: 850px;
+      font-size: clamp(2.15rem, 4.5vw, 4.8rem);
+    }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0; }
+    .lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .section-head {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+    .btn {
+      min-height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      font-weight: 850;
+      line-height: 1;
+      text-align: center;
+      transition: transform .22s var(--ease), box-shadow .22s var(--ease), background .22s var(--ease);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: var(--white);
+      background: var(--forest);
+      box-shadow: 0 14px 28px rgba(31, 91, 58, .28);
+    }
+    .btn-primary:hover { background: var(--forest-2); }
+    .btn-light {
+      color: var(--dark);
+      background: var(--white);
+      border-color: rgba(255, 255, 255, .65);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+    }
+    .btn-outline {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, .58);
+      background: rgba(255, 255, 255, .08);
+      backdrop-filter: blur(10px);
+    }
+    .icon {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      background: rgba(244, 246, 242, .92);
+      border-bottom: 1px solid rgba(13, 36, 24, .1);
+      backdrop-filter: blur(18px);
+      transition: box-shadow .24s var(--ease), background .24s var(--ease);
+    }
+    .site-header.scrolled {
+      background: rgba(244, 246, 242, .98);
+      box-shadow: 0 14px 42px rgba(7, 21, 15, .12);
+    }
+    .nav {
+      min-height: var(--nav);
+      width: min(100%, calc(var(--max) + 28px));
+      margin: 0 auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50% 50% 46% 46%;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--forest), var(--dark));
+      box-shadow: inset 0 -7px 0 rgba(255,255,255,.08);
+      flex: 0 0 auto;
+    }
+    .brand-mark svg { width: 28px; height: 28px; fill: currentColor; }
+    .brand-text { display: grid; line-height: 1.05; }
+    .brand-text strong { font-size: 1.02rem; font-weight: 900; letter-spacing: -.02em; }
+    .brand-text span { margin-top: 4px; color: var(--muted); font-size: .73rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .nav-links {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #314039;
+      font-size: .9rem;
+      font-weight: 760;
+    }
+    .nav-links a { transition: color .2s var(--ease); }
+    .nav-links a:hover { color: var(--forest); }
+    .nav-phone {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--dark);
+      font-weight: 850;
+      white-space: nowrap;
+    }
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--dark);
+      background: var(--white);
+    }
+    .menu-toggle span {
+      display: block;
+      width: 21px;
+      height: 2px;
+      margin: 5px auto;
+      background: currentColor;
+      transition: transform .2s var(--ease), opacity .2s var(--ease);
+    }
+    .menu-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+    .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: end;
+      padding: calc(var(--nav) + 56px) 22px 42px;
+      color: var(--white);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(7, 21, 15, .9), rgba(7, 21, 15, .62) 48%, rgba(7, 21, 15, .22)),
+        url("https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2200&q=82") center / cover;
+      transform: scale(1.02);
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: 36%;
+      background: linear-gradient(0deg, rgba(7, 21, 15, .72), transparent);
+    }
+    .hero-grid {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 34px;
+      align-items: end;
+    }
+    .hero-copy {
+      display: grid;
+      gap: 22px;
+      padding-bottom: 32px;
+    }
+    .hero-copy p {
+      max-width: 720px;
+      color: rgba(255,255,255,.9);
+      font-size: clamp(1.12rem, 1.9vw, 1.35rem);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-card {
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, .12);
+      box-shadow: var(--shadow-dark);
+      backdrop-filter: blur(18px);
+    }
+    .hero-card strong {
+      display: block;
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+    .hero-card p {
+      margin-top: 10px;
+      color: rgba(255,255,255,.82);
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .metric {
+      min-height: 88px;
+      display: grid;
+      align-content: center;
+      gap: 4px;
+      padding: 12px;
+      border-radius: var(--radius);
+      color: var(--dark);
+      background: rgba(255,255,255,.92);
+    }
+    .metric b { color: var(--forest); font-size: 1.35rem; }
+    .metric span { color: var(--muted); font-size: .8rem; font-weight: 750; }
+
+    .trust-strip {
+      padding: 0 22px;
+      background: var(--dark);
+    }
+    .trust-inner {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      transform: translateY(-28px);
+      box-shadow: var(--shadow-dark);
+    }
+    .trust-item {
+      min-height: 106px;
+      display: grid;
+      align-content: center;
+      gap: 8px;
+      padding: 20px;
+      color: var(--dark);
+      background: var(--white);
+    }
+    .trust-item b { font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
+    .trust-item span { color: var(--muted); font-size: .92rem; }
+
+    .services { background: var(--mist); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: 0 14px 34px rgba(7, 21, 15, .08);
+      transition: transform .24s var(--ease), box-shadow .24s var(--ease);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+    .service-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: var(--gray);
+    }
+    .service-card img.image-failed, .gallery img.image-failed { opacity: 0; }
+    .service-card:has(img.image-failed), .gallery-main:has(img.image-failed), .gallery-stack figure:has(img.image-failed) {
+      background:
+        linear-gradient(135deg, rgba(31,91,58,.86), rgba(13,36,24,.88)),
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,.28), transparent 34%),
+        linear-gradient(45deg, rgba(215,173,114,.3) 25%, transparent 25% 50%, rgba(215,173,114,.3) 50% 75%, transparent 75%);
+      background-size: auto, auto, 34px 34px;
+    }
+    .service-content {
+      display: grid;
+      gap: 10px;
+      padding: 20px;
+    }
+    .service-content p { color: var(--muted); }
+    .service-tag {
+      width: max-content;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: var(--forest);
+      background: rgba(31, 91, 58, .1);
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .dark-section {
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,.04) 1px, transparent 1px),
+        var(--dark);
+      background-size: 48px 48px;
+    }
+    .dark-section .lead { color: rgba(255,255,255,.72); }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      min-height: 192px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.065);
+      transition: transform .24s var(--ease), background .24s var(--ease);
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,.1);
+    }
+    .feature-card .icon {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 18px;
+      color: #d7ad72;
+    }
+    .feature-card p {
+      margin-top: 10px;
+      color: rgba(255,255,255,.72);
+    }
+
+    .gallery { background: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+    }
+    .gallery-main, .gallery-stack figure {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--gray);
+      margin: 0;
+    }
+    .gallery-main img, .gallery-stack img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s var(--ease);
+    }
+    .gallery-main:hover img, .gallery-stack figure:hover img { transform: scale(1.045); }
+    .gallery-main { min-height: 640px; }
+    .gallery-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .gallery-stack figure { min-height: 312px; }
+    .caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: rgba(7, 21, 15, .72);
+      backdrop-filter: blur(10px);
+      font-weight: 850;
+    }
+
+    .testimonials { background: linear-gradient(180deg, var(--mist), #edf1ea); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .review-card {
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: 0 14px 34px rgba(7, 21, 15, .08);
+    }
+    .stars { color: var(--earth); letter-spacing: .08em; }
+    .review-card blockquote {
+      margin: 18px 0 0;
+      color: #2e3b34;
+      font-size: 1.02rem;
+    }
+    .review-card footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-weight: 750;
+    }
+    .example-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .area {
+      color: var(--white);
+      background: linear-gradient(115deg, rgba(13,36,24,.95), rgba(13,36,24,.78)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=80") center / cover;
+    }
+    .area .lead { color: rgba(255,255,255,.76); }
+    .area-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .area-card {
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.1);
+      box-shadow: var(--shadow-dark);
+      backdrop-filter: blur(14px);
+    }
+    .city-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .city-list li {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      color: var(--dark);
+      background: rgba(255,255,255,.93);
+      font-weight: 800;
+    }
+
+    .faq { background: var(--white); }
+    .faq-list {
+      max-width: 900px;
+      display: grid;
+      gap: 10px;
+    }
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--mist);
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      border: 0;
+      color: var(--ink);
+      background: transparent;
+      text-align: left;
+      font-weight: 850;
+    }
+    .faq-question span:last-child {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--forest);
+      flex: 0 0 auto;
+      transition: transform .24s var(--ease);
+    }
+    .faq-item.active .faq-question span:last-child { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .28s var(--ease);
+    }
+    .faq-answer p {
+      padding: 0 22px 22px;
+      color: var(--muted);
+    }
+
+    .contact {
+      color: var(--white);
+      background: var(--deep);
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, .78fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .contact-panel, .form-panel, .map-placeholder {
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.07);
+      box-shadow: var(--shadow-dark);
+    }
+    .contact-panel { padding: 28px; }
+    .contact-line {
+      display: grid;
+      gap: 5px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .contact-line:first-of-type { padding-top: 22px; }
+    .contact-line span {
+      color: rgba(255,255,255,.6);
+      font-size: .75rem;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .contact-line a, .contact-line strong {
+      color: var(--white);
+      font-size: 1.05rem;
+    }
+    .map-placeholder {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      margin-top: 18px;
+      overflow: hidden;
+      background:
+        linear-gradient(30deg, transparent 49%, rgba(255,255,255,.12) 50%, transparent 51%),
+        linear-gradient(120deg, transparent 49%, rgba(255,255,255,.1) 50%, transparent 51%),
+        radial-gradient(circle at 48% 48%, var(--earth) 0 7px, transparent 8px),
+        linear-gradient(135deg, #274433, #12281c);
+      background-size: 62px 62px, 70px 70px, auto, auto;
+      color: var(--white);
+      text-align: center;
+      padding: 24px;
+      font-weight: 850;
+    }
+    .form-panel { padding: 24px; }
+    form { display: grid; gap: 12px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: grid;
+      gap: 7px;
+      color: rgba(255,255,255,.82);
+      font-size: .88rem;
+      font-weight: 760;
+    }
+    input, select, textarea {
+      width: 100%;
+      min-height: 54px;
+      padding: 13px 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background: var(--white);
+      outline: none;
+    }
+    textarea { min-height: 132px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: #d7ad72;
+      box-shadow: 0 0 0 4px rgba(215, 173, 114, .22);
+    }
+    .full { grid-column: 1 / -1; }
+    .form-status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      color: #092016;
+      background: #d6f5df;
+      font-weight: 780;
+    }
+    .form-status.show { display: block; }
+
+    .site-footer {
+      padding: 48px 22px 86px;
+      color: rgba(255,255,255,.72);
+      background: #050d09;
+    }
+    .footer-grid {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, minmax(0, .7fr));
+      gap: 24px;
+    }
+    .footer-grid h3 {
+      margin: 0 0 10px;
+      color: var(--white);
+      font-size: .92rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .footer-brand {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--white);
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+    .footer-grid a:hover { color: var(--white); }
+    .footer-bottom {
+      width: min(100%, var(--max));
+      margin: 34px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: .9rem;
+    }
+    .mobile-call {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 120;
+      display: none;
+      border-radius: var(--radius);
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .js .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 1040px) {
+      .nav { grid-template-columns: auto 1fr auto; }
+      .nav-links {
+        position: fixed;
+        inset: var(--nav) 0 auto;
+        display: grid;
+        gap: 0;
+        padding: 8px 18px 22px;
+        color: var(--white);
+        background: rgba(7, 21, 15, .98);
+        transform: translateY(-120%);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform .25s var(--ease), opacity .25s var(--ease), visibility .25s var(--ease);
+      }
+      .menu-open .nav-links {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+      .nav-links a {
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid rgba(255,255,255,.1);
+      }
+      .nav .btn { display: none; }
+      .menu-toggle { display: block; justify-self: end; }
+      .nav-phone { justify-self: end; }
+      .hero-grid, .area-layout, .contact-layout, .footer-grid { grid-template-columns: 1fr; }
+      .hero-card { max-width: 540px; }
+      .trust-inner, .services-grid, .feature-grid, .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-main { min-height: 480px; }
+      .mobile-call { display: inline-flex; }
+    }
+
+    @media (max-width: 680px) {
+      :root { --nav: 68px; }
+      section { padding: 68px 16px; }
+      .nav { gap: 8px; padding: 0 10px; }
+      .brand-mark { width: 42px; height: 42px; }
+      .brand-text strong { font-size: .9rem; }
+      .brand-text span { display: none; }
+      .nav-phone {
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: .8rem;
+      }
+      .menu-toggle { width: 42px; height: 42px; }
+      .hero {
+        min-height: auto;
+        padding: calc(var(--nav) + 42px) 16px 56px;
+      }
+      .hero-grid { gap: 22px; }
+      .hero-actions { display: grid; }
+      .hero-actions .btn { width: 100%; }
+      .hero-metrics, .trust-inner, .services-grid, .feature-grid, .reviews-grid, .gallery-stack, .city-list, .form-grid { grid-template-columns: 1fr; }
+      .trust-inner { transform: translateY(-18px); }
+      .service-card { min-height: auto; }
+      .gallery-main, .gallery-stack figure { min-height: 320px; }
+      .full { grid-column: auto; }
+      .footer-bottom { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Family Tree Care Services home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 4c5.9 7.6 13 11.2 13 20.1 0 7.1-5.5 12.5-13 12.5S11 31.2 11 24.1C11 15.2 18.1 11.6 24 4Z"/><path d="M24 25v19h-4.5l4.5-19Z" opacity=".45"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>Family Tree Care Services</strong>
+          <span>Northern California</span>
+        </span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-phone" href="tel:+19162707298">(916) 270-7298</a>
+      <a class="btn btn-primary" href="#contact">Free Estimate</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Open 24 Hours</span>
+          <h1>Professional Tree Care Services</h1>
+          <p>Safe, Reliable Tree Removal, Tree Trimming & Emergency Tree Services for homes, properties, and businesses across Northern California.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="tel:+19162707298">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2.1Z"/></svg>
+              Call Now
+            </a>
+            <a class="btn btn-outline" href="#contact">Request Free Estimate</a>
+          </div>
+        </div>
+        <aside class="hero-card reveal" aria-label="Service highlights">
+          <strong>Fast response for hazardous limbs, storm damage, and removals.</strong>
+          <p>Family-owned service values, professional equipment, clean job sites, and safety-focused crews.</p>
+          <div class="hero-metrics">
+            <div class="metric"><b>24/7</b><span>Emergency calls</span></div>
+            <div class="metric"><b>Free</b><span>Estimate requests</span></div>
+            <div class="metric"><b>Safe</b><span>Removal planning</span></div>
+            <div class="metric"><b>Clean</b><span>Debris cleanup</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="Company trust points">
+      <div class="trust-inner reveal">
+        <div class="trust-item"><b>Family-Owned</b><span>Personal service and honest communication.</span></div>
+        <div class="trust-item"><b>Safety-Focused</b><span>Careful planning around homes, roofs, and utilities.</span></div>
+        <div class="trust-item"><b>Fast Response</b><span>Open 24 hours for urgent tree hazards.</span></div>
+        <div class="trust-item"><b>Northern CA</b><span>Serving communities throughout the region.</span></div>
+      </div>
+    </div>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal">Tree Service</span>
+          <h2 class="reveal">Complete tree care from routine trimming to emergency removals.</h2>
+          <p class="lead reveal">Family Tree Care Services helps property owners protect structures, improve curb appeal, reduce fire fuel, and remove unsafe trees with a professional, cleanup-minded crew.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=78" alt="Tree removal crew cutting a large tree section safely" loading="lazy">
+            <div class="service-content"><span class="service-tag">Hazard removal</span><h3>Tree Removal</h3><p>Safe removal of dead, leaning, storm-damaged, crowded, or unwanted trees with careful site protection.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=900&q=78" alt="Arborist trimming tree branches with professional equipment" loading="lazy">
+            <div class="service-content"><span class="service-tag">Canopy care</span><h3>Tree Trimming</h3><p>Pruning and shaping to clear roofs, improve tree health, manage weight, and keep landscapes looking clean.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=78" alt="Large tree after a storm near a landscaped property" loading="lazy">
+            <div class="service-content"><span class="service-tag">24 hour help</span><h3>Emergency Tree Service</h3><p>Fast response for fallen trees, broken limbs, blocked driveways, storm hazards, and urgent property risks.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1523419409543-a5e549c1faa8?auto=format&fit=crop&w=900&q=78" alt="Cut tree stump and wood chips from stump grinding work" loading="lazy">
+            <div class="service-content"><span class="service-tag">Finish the job</span><h3>Stump Grinding</h3><p>Grind unsightly stumps below grade so yards are safer, cleaner, and ready for new landscaping.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=900&q=78" alt="Dense brush and trees in a Northern California landscape" loading="lazy">
+            <div class="service-content"><span class="service-tag">Fire-wise cleanup</span><h3>Brush Removal</h3><p>Remove overgrowth, limbs, brush piles, and green waste to reclaim space and reduce property fuel load.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=78" alt="Open landscape after storm cleanup and debris removal" loading="lazy">
+            <div class="service-content"><span class="service-tag">Storm recovery</span><h3>Storm Cleanup</h3><p>Clear fallen limbs, damaged trees, and storm debris quickly so your property can return to normal.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section" id="why">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal">Why Choose Us</span>
+          <h2 class="reveal">A premium tree crew built around safety, trust, and clean results.</h2>
+          <p class="lead reveal">The right tree service should make the job feel controlled from the first phone call to the final cleanup. Every detail on this page is designed around that standard.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><h3>Free Estimates</h3><p>Clear recommendations before work begins, with no pressure and no confusing guesswork.</p></article>
+          <article class="feature-card reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><h3>Licensed & Insured</h3><p>Professional protection and responsible work practices for peace of mind on every property.</p></article>
+          <article class="feature-card reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 17v-4l6-7 6 7v4M8 21h8"/></svg><h3>Professional Equipment</h3><p>Proper tools for removals, pruning, hauling, stump grinding, and challenging access areas.</p></article>
+          <article class="feature-card reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7H15a3.5 3.5 0 0 1 0 7H6"/></svg><h3>Honest Pricing</h3><p>Straightforward estimates based on access, risk, cleanup, disposal, and scope of work.</p></article>
+          <article class="feature-card reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-10 14h9l-1 6 10-14h-9l1-6Z"/></svg><h3>Fast Response</h3><p>Open 24 hours when a tree creates a safety issue or blocks important access.</p></article>
+          <article class="feature-card reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg><h3>Customer Satisfaction</h3><p>Respectful communication, protected landscapes, and thorough cleanup after the work is complete.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal">Before & After Gallery</span>
+          <h2 class="reveal">Clean, controlled work that changes how a property feels.</h2>
+          <p class="lead reveal">These are realistic placeholder images for the site launch. Replace them with project photos when available.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-main reveal">
+            <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1300&q=82" alt="Healthy trees and clean landscaping after professional tree care" loading="lazy">
+            <figcaption class="caption">After: healthier canopy and clean landscape lines</figcaption>
+          </figure>
+          <div class="gallery-stack">
+            <figure class="reveal"><img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=900&q=78" alt="Professional crew preparing an outdoor work site" loading="lazy"><figcaption class="caption">Before: overgrowth and access planning</figcaption></figure>
+            <figure class="reveal"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=78" alt="Tree stump and sawdust after removal work" loading="lazy"><figcaption class="caption">Stump grinding preparation</figcaption></figure>
+            <figure class="reveal"><img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=900&q=78" alt="Tall forest trees with filtered sunlight" loading="lazy"><figcaption class="caption">Healthy trees, better light, safer clearance</figcaption></figure>
+            <figure class="reveal"><img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=78" alt="Fresh green landscaping and trees" loading="lazy"><figcaption class="caption">After: property-ready cleanup</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal">Customer Testimonials</span>
+          <h2 class="reveal">Professional example testimonials for a trust-building launch.</h2>
+          <p class="lead reveal">Placeholder reviews are clearly marked as examples and should be replaced with real customer feedback before publishing ads or claiming live testimonials.</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div><div class="stars" aria-label="Five star example rating">★★★★★</div><blockquote>"Example testimonial: The crew arrived quickly, explained the removal plan, protected the yard, and left everything cleaner than expected."</blockquote></div>
+            <footer>Example Homeowner, Sacramento Area</footer>
+          </article>
+          <article class="review-card reveal">
+            <div><div class="stars" aria-label="Five star example rating">★★★★★</div><blockquote>"Example testimonial: We had a large branch over the roof after a storm. Family Tree Care Services made the whole situation feel safe and handled."</blockquote></div>
+            <footer>Example Customer, Roseville Area</footer>
+          </article>
+          <article class="review-card reveal">
+            <div><div class="stars" aria-label="Five star example rating">★★★★★</div><blockquote>"Example testimonial: Honest estimate, professional equipment, and excellent cleanup. The trimming opened up the entire backyard."</blockquote></div>
+            <footer>Example Property Owner, Northern California</footer>
+          </article>
+        </div>
+        <p class="example-note reveal">These testimonials are examples only and are not copied from real customers.</p>
+      </div>
+    </section>
+
+    <section class="area" id="service-area">
+      <div class="container area-layout">
+        <div class="section-head">
+          <span class="eyebrow reveal">Service Area</span>
+          <h2 class="reveal">Serving Northern California communities with responsive tree care.</h2>
+          <p class="lead reveal">Call to confirm scheduling and availability in your city. Emergency response depends on location, crew availability, weather, and job hazards.</p>
+        </div>
+        <div class="area-card reveal">
+          <ul class="city-list" aria-label="Example Northern California service cities">
+            <li>Sacramento</li><li>Roseville</li><li>Rocklin</li><li>Folsom</li><li>Elk Grove</li><li>Citrus Heights</li><li>Fair Oaks</li><li>Carmichael</li><li>Lincoln</li><li>Woodland</li><li>Davis</li><li>Auburn</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal">FAQ</span>
+          <h2 class="reveal">Answers before you request an estimate.</h2>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item reveal"><button class="faq-question" type="button"><span>Do you offer free estimates?</span><span>+</span></button><div class="faq-answer"><p>Yes. Family Tree Care Services offers free estimates so you can understand the recommended work, timing, and pricing before moving forward.</p></div></article>
+          <article class="faq-item reveal"><button class="faq-question" type="button"><span>Do you provide emergency service?</span><span>+</span></button><div class="faq-answer"><p>Yes. The business is open 24 hours for urgent tree hazards, storm damage, fallen limbs, and situations where a tree is creating immediate risk.</p></div></article>
+          <article class="faq-item reveal"><button class="faq-question" type="button"><span>Are you insured?</span><span>+</span></button><div class="faq-answer"><p>The site presents Family Tree Care Services as licensed and insured. Property owners should confirm current insurance documentation before work begins.</p></div></article>
+          <article class="faq-item reveal"><button class="faq-question" type="button"><span>Do you clean up after the job?</span><span>+</span></button><div class="faq-answer"><p>Yes. Cleanup and debris handling can be included in the scope so the property is left clean, accessible, and ready to use.</p></div></article>
+          <article class="faq-item reveal"><button class="faq-question" type="button"><span>How quickly can you schedule service?</span><span>+</span></button><div class="faq-answer"><p>Scheduling depends on location, crew availability, job complexity, and weather. Emergency calls should be made directly at (916) 270-7298 for the fastest response.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal">Contact</span>
+          <h2 class="reveal">Call now or request your free tree service estimate.</h2>
+          <p class="lead reveal">For urgent hazards, fallen trees, or storm damage, calling is the fastest option.</p>
+        </div>
+        <div class="contact-layout">
+          <aside class="contact-panel reveal">
+            <h3>Family Tree Care Services</h3>
+            <div class="contact-line"><span>Phone</span><a href="tel:+19162707298">(916) 270-7298</a></div>
+            <div class="contact-line"><span>Hours</span><strong>Open 24 Hours</strong></div>
+            <div class="contact-line"><span>Location</span><strong>Northern California</strong></div>
+            <div class="contact-line"><span>Services</span><strong>Removal, trimming, emergencies, stumps, brush, storm cleanup</strong></div>
+            <a class="btn btn-light" href="tel:+19162707298" style="width:100%; margin-top:22px;">Call Now</a>
+            <div class="map-placeholder" role="img" aria-label="Map placeholder for Northern California service area">Northern California Service Area Map Placeholder</div>
+          </aside>
+          <div class="form-panel reveal">
+            <form id="estimateForm">
+              <div class="form-grid">
+                <label>Full Name<input type="text" name="name" autocomplete="name" required></label>
+                <label>Phone Number<input type="tel" name="phone" autocomplete="tel" required></label>
+                <label class="full">Property Address / City<input type="text" name="address" autocomplete="street-address" required></label>
+                <label>Service Needed<select name="service" required><option value="">Select service</option><option>Tree Removal</option><option>Tree Trimming</option><option>Emergency Tree Service</option><option>Stump Grinding</option><option>Brush Removal</option><option>Storm Cleanup</option></select></label>
+                <label>Preferred Timing<select name="timing" required><option value="">Select timing</option><option>Emergency / ASAP</option><option>This Week</option><option>This Month</option><option>Flexible</option></select></label>
+                <label class="full">Project Details<textarea name="message" placeholder="Tell us about the tree, access, hazards, cleanup needs, or photos you can provide."></textarea></label>
+              </div>
+              <button class="btn btn-primary" type="submit">Request Free Estimate</button>
+              <div class="form-status" id="formStatus" role="status">Thank you. This demo form is front-end only, so please call (916) 270-7298 to complete your request.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><strong class="footer-brand">Family Tree Care Services</strong><p>Premium, safety-focused tree removal, trimming, stump grinding, brush removal, storm cleanup, and emergency tree service in Northern California.</p></div>
+      <div><h3>Call</h3><a href="tel:+19162707298">(916) 270-7298</a></div>
+      <div><h3>Hours</h3><p>Open 24 Hours</p></div>
+      <div><h3>Location</h3><p>Northern California</p></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Family Tree Care Services. All rights reserved.</span>
+      <span>Tree Service Website</span>
+    </div>
+  </footer>
+
+  <a class="mobile-call btn btn-primary" href="tel:+19162707298">Call Now: (916) 270-7298</a>
+
+  <script>
+    document.documentElement.classList.add("js");
+
+    const body = document.body;
+    const header = document.querySelector(".site-header");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const revealEls = document.querySelectorAll(".reveal");
+    const faqItems = document.querySelectorAll(".faq-item");
+    const form = document.getElementById("estimateForm");
+    const formStatus = document.getElementById("formStatus");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 18);
+    }, { passive: true });
+
+    menuToggle.addEventListener("click", () => {
+      const open = body.classList.toggle("menu-open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+      });
+    });
+
+    faqItems.forEach((item) => {
+      const question = item.querySelector(".faq-question");
+      const answer = item.querySelector(".faq-answer");
+      question.addEventListener("click", () => {
+        const active = item.classList.toggle("active");
+        answer.style.maxHeight = active ? answer.scrollHeight + "px" : "0px";
+      });
+    });
+
+      document.querySelectorAll("img").forEach((img) => {
+        img.addEventListener("error", () => img.classList.add("image-failed"));
+      });
+
+      if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("visible"));
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      form.reset();
+      formStatus.classList.add("show");
+    });
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TreeService",
+      "name": "Family Tree Care Services",
+      "telephone": "+1-916-270-7298",
+      "areaServed": "Northern California",
+      "openingHours": "Mo-Su 00:00-23:59",
+      "description": "Tree removal, tree trimming, emergency tree service, stump grinding, brush removal, and storm cleanup in Northern California.",
+      "url": ""
+    }
+  </script>
+</body>
+</html>
